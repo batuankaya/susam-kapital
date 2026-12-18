@@ -1,0 +1,258 @@
+{
+  "outDir": "app/assets/tur3",
+  "clean": false,
+  "iconAliases": {
+    "food_pretzel": "dish.us.0",
+    "food.1.pretzel": "dish.us.0",
+    "food_bagel": "dish.us.1",
+    "food.1.bagel": "dish.us.1",
+    "food_hot_dog": "dish.us.2",
+    "food.1.hot_dog": "dish.us.2",
+    "food_pizza_slice": "dish.us.3",
+    "food.1.pizza_slice": "dish.us.3",
+    "food_cheeseburger": "dish.us.4",
+    "food.1.cheeseburger": "dish.us.4",
+    "food_pastrami": "dish.us.5",
+    "food.1.pastrami": "dish.us.5"
+  },
+  "jobs": [
+    {
+      "key": "room.us.bg",
+      "type": "static",
+      "kind": "room_bg",
+      "modelId": "room_us_bg",
+      "file": "room_us_bg.png",
+      "cell": [
+        750,
+        920
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "density": 2
+    },
+    {
+      "key": "equip.us.0",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_us_1",
+      "file": "equip_us_0.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08,
+      "pitchDeg": 40
+    },
+    {
+      "key": "equip.us.1",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_us_2",
+      "file": "equip_us_1.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08,
+      "pitchDeg": 40
+    },
+    {
+      "key": "equip.us.2",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_us_3",
+      "file": "equip_us_2.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08,
+      "pitchDeg": 40
+    },
+    {
+      "key": "equip.us.3",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_us_4",
+      "file": "equip_us_3.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08,
+      "pitchDeg": 40
+    },
+    {
+      "key": "equip.us.4",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_us_5",
+      "file": "equip_us_4.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08,
+      "pitchDeg": 40
+    },
+    {
+      "key": "equip.us.5",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_us_6",
+      "file": "equip_us_5.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08,
+      "pitchDeg": 40
+    },
+    {
+      "key": "dish.us.0",
+      "type": "static",
+      "kind": "food",
+      "modelId": "food_us_1",
+      "file": "dish_us_0.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "yawDeg": 35,
+      "paddingFrac": 0.09
+    },
+    {
+      "key": "dish.us.1",
+      "type": "static",
+      "kind": "food",
+      "modelId": "food_us_2",
+      "file": "dish_us_1.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "yawDeg": 35,
+      "paddingFrac": 0.09
+    },
+    {
+      "key": "dish.us.2",
+      "type": "static",
+      "kind": "food",
+      "modelId": "food_us_3",
+      "file": "dish_us_2.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "yawDeg": 35,
+      "paddingFrac": 0.09
+    },
+    {
+      "key": "dish.us.3",
+      "type": "static",
+      "kind": "food",
+      "modelId": "food_us_4",
+      "file": "dish_us_3.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "yawDeg": 35,
+      "paddingFrac": 0.09
+    },
+    {
+      "key": "dish.us.4",
+      "type": "static",
+      "kind": "food",
+      "modelId": "food_us_5",
+      "file": "dish_us_4.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "yawDeg": 35,
+      "paddingFrac": 0.09
+    },
+    {
+      "key": "dish.us.5",
+      "type": "static",
+      "kind": "food",
+      "modelId": "food_us_6",
+      "file": "dish_us_5.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "yawDeg": 35,
+      "paddingFrac": 0.09
+    }
+  ]
+}

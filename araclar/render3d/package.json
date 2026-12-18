@@ -1,0 +1,19 @@
+{
+  "name": "render3d",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "build:phase1": "node render.mjs jobs/phase1_waiter.json",
+    "build:wave1": "node render.mjs jobs/wave1_tr.json",
+    "verify": "node verify.mjs",
+    "test": "node verify.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "puppeteer-core": "^26.2.0",
+    "three": "^0.187.0"
+  }
+}

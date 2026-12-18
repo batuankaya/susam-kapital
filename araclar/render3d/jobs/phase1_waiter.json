@@ -1,0 +1,29 @@
+{
+  "outDir": "app/assets/tur3",
+  "clean": false,
+  "jobs": [
+    {
+      "key": "waiter",
+      "type": "character",
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-d.glb",
+      "file": "waiter.png",
+      "cell": [128, 128],
+      "foot": [64, 108],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": ["SE", "NE", "NW", "SW"],
+      "colormapPreset": "waiter",
+      "wearables": {
+        "apron": "default_waiter",
+        "shoes": "default"
+      },
+      "hasTray": true,
+      "clips": [
+        { "name": "idle",  "source": "idle",  "row": 0, "frames": 4, "fps": 6,  "loop": true },
+        { "name": "walk",  "source": "walk",  "row": 4, "frames": 6, "fps": 10, "loop": true },
+        { "name": "carry", "source": "carry", "row": 8, "frames": 6, "fps": 10, "loop": true }
+      ]
+    }
+  ]
+}

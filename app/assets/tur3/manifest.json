@@ -1,0 +1,4185 @@
+{
+  "version": 1,
+  "atlases": {
+    "room.tr.bg": {
+      "file": "room_tr_bg.png",
+      "cell": [
+        750,
+        920
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "prop.oven_stone": {
+      "file": "prop_oven_stone.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        224
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "prop.sign_susam": {
+      "file": "prop_sign_susam.png",
+      "cell": [
+        192,
+        128
+      ],
+      "foot": [
+        96,
+        112
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "prop.table": {
+      "file": "prop_table.png",
+      "cell": [
+        160,
+        108
+      ],
+      "foot": [
+        80,
+        74
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "prop.table_locked": {
+      "file": "prop_table_locked.png",
+      "cell": [
+        160,
+        108
+      ],
+      "foot": [
+        80,
+        74
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "prop.chair_back": {
+      "file": "prop_chair_back.png",
+      "cell": [
+        72,
+        84
+      ],
+      "foot": [
+        36,
+        68
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "prop.chair_front": {
+      "file": "prop_chair_front.png",
+      "cell": [
+        72,
+        84
+      ],
+      "foot": [
+        36,
+        68
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "prop.chair_front_backrest": {
+      "file": "prop_chair_front_backrest.png",
+      "cell": [
+        72,
+        84
+      ],
+      "foot": [
+        36,
+        68
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "prop.counter_front": {
+      "file": "prop_counter_front.png",
+      "cell": [
+        660,
+        88
+      ],
+      "foot": [
+        330,
+        76
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "prop.shelf": {
+      "file": "prop_shelf.png",
+      "cell": [
+        580,
+        56
+      ],
+      "foot": [
+        290,
+        44
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "prop.slot_locked": {
+      "file": "prop_slot_locked.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.tr.0": {
+      "file": "equip_tr_0.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.tr.1": {
+      "file": "equip_tr_1.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.tr.2": {
+      "file": "equip_tr_2.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.tr.3": {
+      "file": "equip_tr_3.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.tr.4": {
+      "file": "equip_tr_4.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.tr.5": {
+      "file": "equip_tr_5.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.tr.0": {
+      "file": "dish_tr_0.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.tr.1": {
+      "file": "dish_tr_1.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.tr.2": {
+      "file": "dish_tr_2.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.tr.3": {
+      "file": "dish_tr_3.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.tr.4": {
+      "file": "dish_tr_4.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.tr.5": {
+      "file": "dish_tr_5.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "icon.lock": {
+      "file": "icon_lock.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        64
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "icon.tip": {
+      "file": "icon_tip.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        64
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "crate.copper.closed": {
+      "file": "crate_copper_closed.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "crate.copper.open": {
+      "file": "crate_copper_open.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "crate.cini.closed": {
+      "file": "crate_cini_closed.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "crate.cini.open": {
+      "file": "crate_cini_open.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "key.copper": {
+      "file": "key_copper.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        64
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "key.cini": {
+      "file": "key_cini.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        64
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "item_hat_susam": {
+      "file": "item_hat_susam.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "item_hat_lale": {
+      "file": "item_hat_lale.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "item_hat_bogaz": {
+      "file": "item_hat_bogaz.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "item_apron_susam": {
+      "file": "item_apron_susam.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "item_apron_lale": {
+      "file": "item_apron_lale.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "item_apron_bogaz": {
+      "file": "item_apron_bogaz.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "item_shoes_susam": {
+      "file": "item_shoes_susam.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "item_shoes_lale": {
+      "file": "item_shoes_lale.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "item_shoes_bogaz": {
+      "file": "item_shoes_bogaz.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "item_pet_serce": {
+      "file": "item_pet_serce.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "item_pet_tekir": {
+      "file": "item_pet_tekir.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "item_pet_marti": {
+      "file": "item_pet_marti.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "waiter": {
+      "file": "waiter.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "cols": 14,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        "carry": {
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      },
+      "anchors": {
+        "tray": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            86,
+            71
+          ],
+          [
+            86,
+            71
+          ],
+          [
+            86,
+            71
+          ],
+          [
+            86,
+            66
+          ],
+          [
+            86,
+            62
+          ],
+          [
+            86,
+            69
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            72,
+            81
+          ],
+          [
+            70,
+            81
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            80,
+            79
+          ],
+          [
+            81,
+            76
+          ],
+          [
+            77,
+            82
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            60,
+            82
+          ],
+          [
+            58,
+            81
+          ],
+          [
+            63,
+            85
+          ],
+          [
+            68,
+            83
+          ],
+          [
+            70,
+            80
+          ],
+          [
+            65,
+            84
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            48,
+            79
+          ],
+          [
+            47,
+            76
+          ],
+          [
+            51,
+            82
+          ],
+          [
+            56,
+            82
+          ],
+          [
+            58,
+            80
+          ],
+          [
+            53,
+            83
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            42,
+            65
+          ],
+          [
+            42,
+            63
+          ],
+          [
+            42,
+            70
+          ],
+          [
+            42,
+            71
+          ],
+          [
+            42,
+            71
+          ],
+          [
+            42,
+            71
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            56,
+            55
+          ],
+          [
+            58,
+            53
+          ],
+          [
+            53,
+            58
+          ],
+          [
+            48,
+            58
+          ],
+          [
+            47,
+            57
+          ],
+          [
+            51,
+            58
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            68,
+            54
+          ],
+          [
+            70,
+            53
+          ],
+          [
+            65,
+            56
+          ],
+          [
+            60,
+            54
+          ],
+          [
+            58,
+            53
+          ],
+          [
+            63,
+            55
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            80,
+            57
+          ],
+          [
+            81,
+            57
+          ],
+          [
+            77,
+            59
+          ],
+          [
+            72,
+            55
+          ],
+          [
+            70,
+            53
+          ],
+          [
+            75,
+            57
+          ]
+        ]
+      }
+    },
+    "chef": {
+      "file": "chef.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "cols": 8,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "cook": {
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      },
+      "anchors": {
+        "hand": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            61,
+            99
+          ],
+          [
+            72,
+            93
+          ],
+          [
+            72,
+            94
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            84,
+            81
+          ],
+          [
+            71,
+            78
+          ],
+          [
+            71,
+            79
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            67,
+            72
+          ],
+          [
+            56,
+            79
+          ],
+          [
+            56,
+            79
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            44,
+            89
+          ],
+          [
+            57,
+            94
+          ],
+          [
+            57,
+            94
+          ]
+        ]
+      }
+    },
+    "waiter.hat.susam": {
+      "file": "waiter.hat.susam.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "cols": 14,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        "carry": {
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      }
+    },
+    "waiter.hat.lale": {
+      "file": "waiter.hat.lale.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "cols": 14,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        "carry": {
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      }
+    },
+    "waiter.hat.bogaz": {
+      "file": "waiter.hat.bogaz.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "cols": 14,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        "carry": {
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      }
+    },
+    "waiter.apron.susam": {
+      "file": "waiter.apron.susam.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "cols": 14,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        "carry": {
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      }
+    },
+    "waiter.apron.lale": {
+      "file": "waiter.apron.lale.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "cols": 14,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        "carry": {
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      }
+    },
+    "waiter.apron.bogaz": {
+      "file": "waiter.apron.bogaz.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "cols": 14,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        "carry": {
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      }
+    },
+    "waiter.shoes.susam": {
+      "file": "waiter.shoes.susam.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "cols": 14,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        "carry": {
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      }
+    },
+    "waiter.shoes.lale": {
+      "file": "waiter.shoes.lale.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "cols": 14,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        "carry": {
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      }
+    },
+    "waiter.shoes.bogaz": {
+      "file": "waiter.shoes.bogaz.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "cols": 14,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        "carry": {
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      }
+    },
+    "chef.hat.susam": {
+      "file": "chef.hat.susam.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "cols": 8,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "cook": {
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      }
+    },
+    "chef.hat.lale": {
+      "file": "chef.hat.lale.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "cols": 8,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "cook": {
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      }
+    },
+    "chef.hat.bogaz": {
+      "file": "chef.hat.bogaz.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "cols": 8,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "cook": {
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      }
+    },
+    "chef.apron.susam": {
+      "file": "chef.apron.susam.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "cols": 8,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "cook": {
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      }
+    },
+    "chef.apron.lale": {
+      "file": "chef.apron.lale.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "cols": 8,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "cook": {
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      }
+    },
+    "chef.apron.bogaz": {
+      "file": "chef.apron.bogaz.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "cols": 8,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "cook": {
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      }
+    },
+    "chef.shoes.susam": {
+      "file": "chef.shoes.susam.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "cols": 8,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "cook": {
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      }
+    },
+    "chef.shoes.lale": {
+      "file": "chef.shoes.lale.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "cols": 8,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "cook": {
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      }
+    },
+    "chef.shoes.bogaz": {
+      "file": "chef.shoes.bogaz.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "cols": 8,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        "walk": {
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "cook": {
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      }
+    },
+    "customer": {
+      "file": "customer.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "cols": 2,
+      "clips": {
+        "sit": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 2,
+          "loop": true
+        }
+      }
+    },
+    "customer_2": {
+      "file": "customer_2.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "cols": 2,
+      "clips": {
+        "sit": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 2,
+          "loop": true
+        }
+      }
+    },
+    "offerer": {
+      "file": "offerer.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "cols": 4,
+      "clips": {
+        "walk": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 9,
+          "loop": true
+        },
+        "wave": {
+          "row": 8,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        }
+      }
+    },
+    "pet.serce": {
+      "file": "pet_serce.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "cols": 4,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        "follow": {
+          "row": 8,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        }
+      }
+    },
+    "pet.tekir": {
+      "file": "pet_tekir.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "cols": 4,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        "follow": {
+          "row": 8,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        }
+      }
+    },
+    "pet.marti": {
+      "file": "pet_marti.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "cols": 4,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        "follow": {
+          "row": 8,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        }
+      }
+    },
+    "room.jp.bg": {
+      "file": "room_jp_bg.png",
+      "cell": [
+        750,
+        920
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.jp.0": {
+      "file": "equip_jp_0.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.jp.1": {
+      "file": "equip_jp_1.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.jp.2": {
+      "file": "equip_jp_2.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.jp.3": {
+      "file": "equip_jp_3.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.jp.4": {
+      "file": "equip_jp_4.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.jp.5": {
+      "file": "equip_jp_5.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.jp.0": {
+      "file": "dish_jp_0.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.jp.1": {
+      "file": "dish_jp_1.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.jp.2": {
+      "file": "dish_jp_2.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.jp.3": {
+      "file": "dish_jp_3.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.jp.4": {
+      "file": "dish_jp_4.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.jp.5": {
+      "file": "dish_jp_5.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "room.us.bg": {
+      "file": "room_us_bg.png",
+      "cell": [
+        750,
+        920
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.us.0": {
+      "file": "equip_us_0.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.us.1": {
+      "file": "equip_us_1.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.us.2": {
+      "file": "equip_us_2.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.us.3": {
+      "file": "equip_us_3.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.us.4": {
+      "file": "equip_us_4.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.us.5": {
+      "file": "equip_us_5.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.us.0": {
+      "file": "dish_us_0.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.us.1": {
+      "file": "dish_us_1.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.us.2": {
+      "file": "dish_us_2.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.us.3": {
+      "file": "dish_us_3.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.us.4": {
+      "file": "dish_us_4.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.us.5": {
+      "file": "dish_us_5.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "room.de.bg": {
+      "file": "room_de_bg.png",
+      "cell": [
+        750,
+        920
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.de.0": {
+      "file": "equip_de_0.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.de.1": {
+      "file": "equip_de_1.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.de.2": {
+      "file": "equip_de_2.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.de.3": {
+      "file": "equip_de_3.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.de.4": {
+      "file": "equip_de_4.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.de.5": {
+      "file": "equip_de_5.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.de.0": {
+      "file": "dish_de_0.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.de.1": {
+      "file": "dish_de_1.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.de.2": {
+      "file": "dish_de_2.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.de.3": {
+      "file": "dish_de_3.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.de.4": {
+      "file": "dish_de_4.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.de.5": {
+      "file": "dish_de_5.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "room.es.bg": {
+      "file": "room_es_bg.png",
+      "cell": [
+        750,
+        920
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.es.0": {
+      "file": "equip_es_0.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.es.1": {
+      "file": "equip_es_1.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.es.2": {
+      "file": "equip_es_2.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.es.3": {
+      "file": "equip_es_3.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.es.4": {
+      "file": "equip_es_4.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.es.5": {
+      "file": "equip_es_5.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.es.0": {
+      "file": "dish_es_0.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.es.1": {
+      "file": "dish_es_1.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.es.2": {
+      "file": "dish_es_2.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.es.3": {
+      "file": "dish_es_3.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.es.4": {
+      "file": "dish_es_4.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.es.5": {
+      "file": "dish_es_5.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "room.br.bg": {
+      "file": "room_br_bg.png",
+      "cell": [
+        750,
+        920
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.br.0": {
+      "file": "equip_br_0.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.br.1": {
+      "file": "equip_br_1.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.br.2": {
+      "file": "equip_br_2.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.br.3": {
+      "file": "equip_br_3.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.br.4": {
+      "file": "equip_br_4.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "equip.br.5": {
+      "file": "equip_br_5.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.br.0": {
+      "file": "dish_br_0.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.br.1": {
+      "file": "dish_br_1.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.br.2": {
+      "file": "dish_br_2.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.br.3": {
+      "file": "dish_br_3.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.br.4": {
+      "file": "dish_br_4.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "dish.br.5": {
+      "file": "dish_br_5.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "dirs": [
+        "SE"
+      ],
+      "cols": 1,
+      "clips": {
+        "still": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "customer.walk": {
+      "file": "customer_walk.png",
+      "cell": [
+        80,
+        80
+      ],
+      "foot": [
+        40,
+        68
+      ],
+      "density": 1.25,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "cols": 4,
+      "clips": {
+        "walk": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        }
+      }
+    },
+    "customer_2.walk": {
+      "file": "customer_2_walk.png",
+      "cell": [
+        80,
+        80
+      ],
+      "foot": [
+        40,
+        68
+      ],
+      "density": 1.25,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "cols": 4,
+      "clips": {
+        "walk": {
+          "row": 0,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        }
+      }
+    }
+  }
+}

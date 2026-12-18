@@ -1,0 +1,1002 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<script type="importmap">
+{ "imports": {
+  "three": "/araclar/render3d/node_modules/three/build/three.module.js",
+  "three/addons/": "/araclar/render3d/node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body style="margin:0;background:transparent">
+<script type="module">
+// Offline Three.js 0.187 sprite & atlas renderer for Susam Kapital (Tur 3 · v1 contract).
+// Fixed 3/4 orthographic camera at 40 deg pitch, 8 true directions (E,SE,S,SW,W,NW,N,NE), no mirroring.
+// Physical cell: row = clip.row + dirIndex, col = (clip.colStart ?? 0) + localFrame.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import * as PAL from '/araclar/render3d/palette.mjs';
+import * as WEAR from '/araclar/render3d/wearables.mjs';
+
+const {
+  PALETTE,
+  dirYawDeg,
+  DIR_SCREEN_DEG,
+  makeCalibratedCamera,
+  projectToCell,
+  atlasGrid,
+  validateClipLayout,
+  clipColStart,
+  physicalCell,
+} = PAL;
+const {
+  createHatMesh,
+  createApronMesh,
+  createShoeMesh,
+  createServingTrayMesh,
+  createCookSpoonMesh,
+} = WEAR;
+
+/** Warm A/B palette + studio light (Neon-5 contract). Older palette.mjs builds ignore the argument. */
+function setupStudioScene(preset) {
+  if (preset && PAL.setPalettePreset) PAL.setPalettePreset(preset);
+  return PAL.setupStudioScene(preset);
+}
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  alpha: true,
+  preserveDrawingBuffer: true,
+});
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+document.body.appendChild(renderer.domElement);
+
+const gltfCache = new Map();
+async function loadGLTF(url) {
+  if (!gltfCache.has(url)) {
+    gltfCache.set(url, await new GLTFLoader().loadAsync(url));
+  }
+  return gltfCache.get(url);
+}
+
+// Optional dynamic module loaders (loaded on demand so Phase 1 works even while Wave 1 modules are built)
+let foodsMod = null;
+let petsMod = null;
+let roomMod = null;
+let cityMod = null;
+async function getCityMod() {
+  if (!cityMod) cityMod = await import('/araclar/render3d/city_models/index.mjs');
+  return cityMod;
+}
+async function getFoodsMod() {
+  if (!foodsMod) foodsMod = await import('/araclar/render3d/foods.mjs');
+  return foodsMod;
+}
+async function getPetsMod() {
+  if (!petsMod) petsMod = await import('/araclar/render3d/pets.mjs');
+  return petsMod;
+}
+async function getRoomMod() {
+  if (!roomMod) roomMod = await import('/araclar/render3d/room_models.mjs');
+  return roomMod;
+}
+
+/**
+ * Build a blended `carry` clip: legs + root + torso + head from `walk`,
+ * arms (`arm-left.quaternion`, `arm-right.quaternion`) from `holding-both`.
+ */
+function buildCarryClip(gltf) {
+  const walk = gltf.animations.find((a) => a.name === 'walk');
+  const hold = gltf.animations.find((a) => a.name === 'holding-both');
+  if (!walk || !hold) throw new Error('walk or holding-both clip missing');
+
+  const tracks = [];
+  for (const t of walk.tracks) {
+    if (t.name.startsWith('arm-left.') || t.name.startsWith('arm-right.')) continue;
+    tracks.push(t.clone());
+  }
+  // Hold arms steady in the holding-both pose across the full walk cycle duration
+  for (const t of hold.tracks) {
+    if (!t.name.startsWith('arm-left.') && !t.name.startsWith('arm-right.')) continue;
+    const stride = t.getValueSize();
+    const firstVal = Array.from(t.values.slice(0, stride));
+    const cloned = new t.constructor(
+      t.name,
+      [0, walk.duration],
+      [...firstVal, ...firstVal]
+    );
+    tracks.push(cloned);
+  }
+  return new THREE.AnimationClip('carry', walk.duration, tracks);
+}
+
+/** Resolve clip by contract name (supports synthetic 'carry', 'cook', 'wave', 'sit'). */
+function resolveClip(gltf, clipSpec) {
+  const srcName = clipSpec.source ?? clipSpec.name;
+  if (srcName === 'carry') return buildCarryClip(gltf);
+  const found = gltf.animations.find((a) => a.name === srcName);
+  if (!found) throw new Error('clip not found: ' + srcName);
+  return found;
+}
+
+function findBone(root, name) {
+  let target = null;
+  root.traverse((o) => {
+    if (o.isBone && o.name === name) target = o;
+  });
+  return target;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Role looks (97 / 100): skin, hair, eyes, outfit are chosen per mesh, per UV swatch and per bone.
+// Kenney colormap = 16x16 swatch grid (32 px cells, 4 shade rows per colour). Every vertex is
+// classified by (mesh, swatch cell, dominant bone) into a region; region vertices are re-pointed to
+// a dedicated palette cell painted in the unused top rows of a copy of the colormap. Face features
+// (eyes, mouth, glasses) keep their original swatches: hair candidates that sit in a tiny connected
+// component are never touched. Geometry is cloned first so the shared GLTF cache is never edited.
+// ---------------------------------------------------------------------------------------------
+const rangeIn = (v, a, b) => v >= a && v <= b;
+const LOOK_RULES = {
+  // character-male-d: skin col 5, hair col 1 (orange), dark col 7 = suit (torso/arms/legs), col 15 = shirt/tie
+  suitMaleD: {
+    body: (gx, gy, bone) =>
+      gx === 5 ? 'skin' : gx === 7 ? (bone === 'torso' ? 'vest' : bone.startsWith('arm') ? 'sleeve' : 'pants') : gx === 15 ? (gy >= 12 ? 'shirt' : 'tie') : null,
+    head: (gx, gy) => (gx === 1 && rangeIn(gy, 8, 11) ? 'hair' : gx === 5 && rangeIn(gy, 8, 11) ? 'skin' : null),
+  },
+  // character-male-f (chef): skin cols 1 and 5, trousers col 3, belt/shoe col 7, jacket col 9; hair = dark col 7 (eyes protected)
+  chefMaleF: {
+    body: (gx) => (gx === 1 || gx === 5 ? 'skin' : gx === 3 || gx === 7 ? 'pants' : gx === 9 ? 'sleeve' : null),
+    head: (gx, gy) => (gx === 1 && rangeIn(gy, 8, 11) ? 'skin' : gx === 7 && rangeIn(gy, 12, 15) ? 'hair?' : null),
+  },
+  // character-female-b: skin col 5 + (4,10), hair col 1 rows 8..15 (orange + yellow band), top yellow (1,12..15), bottom purple (5,4..7)
+  femaleB: {
+    body: (gx, gy) => (gx === 5 && rangeIn(gy, 8, 11) ? 'skin' : gx === 4 && gy === 10 ? 'skin' : gx === 5 && rangeIn(gy, 4, 7) ? 'pants' : gx === 1 && rangeIn(gy, 12, 15) ? 'sleeve' : null),
+    head: (gx, gy) => (gx === 1 && rangeIn(gy, 8, 15) ? 'hair' : gx === 5 && rangeIn(gy, 8, 11) ? 'skin' : null),
+  },
+  // character-male-a: skin (3,8..11) + (1,8) (1,11) (2,10), trousers blue (1,5..6), top green col 9; hair = dark col 7 (eyes protected)
+  maleA: {
+    body: (gx, gy) => (gx === 3 && rangeIn(gy, 8, 11) ? 'skin' : (gx === 1 && (gy === 8 || gy === 11)) || (gx === 2 && gy === 10) ? 'skin' : gx === 1 && rangeIn(gy, 5, 6) ? 'pants' : gx === 9 ? 'sleeve' : null),
+    head: (gx, gy) => (gx === 3 && rangeIn(gy, 8, 11) ? 'skin' : gx === 7 && rangeIn(gy, 12, 15) ? 'hair?' : null),
+  },
+};
+
+// Region colours (plan 97 / 100). `hairStyle`: short | curly | none. `shirtTorso` recolours the torso-tinted top.
+const ROLE_LOOKS = {
+  waiter: { rules: 'suitMaleD', skin: '#EAB282', hair: '#4A2B1D', vest: '#20212A', sleeve: '#181921', shirt: '#FFFDF2', tie: '#181921', pants: '#161720', sash: '#11121B' },
+  chef: { rules: 'chefMaleF', skin: '#E8AE7C', hair: '#351B19', sleeve: '#FFFDF0', pants: '#4A4F66', scarf: '#DD402B' },
+  offerer: { rules: 'suitMaleD', skin: '#E5A978', hair: '#5C3B28', vest: '#6A2E7A', sleeve: '#FFF3D6', shirt: '#FFF3D6', tie: '#FFB51B', pants: '#2A2236', stripes: '#FFF3D6' },
+  customer_1: { rules: 'femaleB', skin: '#F3B57E', hair: '#663721', sleeve: '#DF5742', pants: '#5B2E52', hairStyle: 'short', hideBuns: true },
+  customer_2: { rules: 'maleA', skin: '#965335', hair: '#302022', sleeve: '#E8A524', pants: '#2E6E3E', hairStyle: 'curly' },
+};
+
+function shadeHex(hex, f) {
+  const c = new THREE.Color(hex);
+  return '#' + new THREE.Color(c.r * f, c.g * f, c.b * f).getHexString();
+}
+
+function weldKey(pos, k) {
+  return `${Math.round(pos.getX(k) * 1e4)},${Math.round(pos.getY(k) * 1e4)},${Math.round(pos.getZ(k) * 1e4)}`;
+}
+
+/** Connected components (by welded positions) of the triangles whose first vertex satisfies `pick`. */
+function triangleComponents(geo, pick) {
+  const pos = geo.attributes.position;
+  const idx = geo.index.array;
+  const parent = new Map();
+  const find = (x) => {
+    while ((parent.get(x) ?? x) !== x) {
+      parent.set(x, parent.get(parent.get(x)) ?? parent.get(x));
+      x = parent.get(x);
+    }
+    return x;
+  };
+  const tris = [];
+  for (let t = 0; t < idx.length; t += 3) {
+    if (!pick(idx[t])) continue;
+    tris.push(t);
+    const k0 = weldKey(pos, idx[t]);
+    if (!parent.has(k0)) parent.set(k0, k0);
+    for (let j = 1; j < 3; j++) {
+      const kj = weldKey(pos, idx[t + j]);
+      if (!parent.has(kj)) parent.set(kj, kj);
+      parent.set(find(kj), find(k0));
+    }
+  }
+  const comps = new Map();
+  for (const t of tris) {
+    const root = find(weldKey(pos, idx[t]));
+    let c = comps.get(root);
+    if (!c) comps.set(root, (c = { tris: [], welded: new Set(), verts: new Set(), min: new THREE.Vector3(Infinity, Infinity, Infinity), max: new THREE.Vector3(-Infinity, -Infinity, -Infinity) }));
+    c.tris.push(t);
+    for (let j = 0; j < 3; j++) {
+      const k = idx[t + j];
+      c.welded.add(weldKey(pos, k));
+      c.verts.add(k);
+      const x = pos.getX(k), y = pos.getY(k), z = pos.getZ(k);
+      c.min.set(Math.min(c.min.x, x), Math.min(c.min.y, y), Math.min(c.min.z, z));
+      c.max.set(Math.max(c.max.x, x), Math.max(c.max.y, y), Math.max(c.max.z, z));
+    }
+  }
+  return [...comps.values()];
+}
+
+/**
+ * Recolour a Kenney character per mesh/UV/bone and add identity geometry (hair, scarf, sash, stripes).
+ * Returns { texture, info } where info reports the regions that were applied.
+ */
+function applyRoleLook(obj, presetName) {
+  const look = ROLE_LOOKS[presetName];
+  if (!look) throw new Error(`unknown colormapPreset ${presetName}`);
+  const rules = LOOK_RULES[look.rules];
+  obj.updateMatrixWorld(true);
+
+  const meshes = {};
+  obj.traverse((o) => {
+    if (o.isMesh && o.name === 'body-mesh') meshes.body = o;
+    if (o.isMesh && o.name === 'head-mesh') meshes.head = o;
+  });
+  if (!meshes.body || !meshes.head) throw new Error('body-mesh/head-mesh missing');
+  const baseImage = meshes.body.material.map.image;
+
+  // Region -> palette cell (column in rows 0..3 of the copy); only used regions are painted.
+  const regionCol = new Map();
+  const regionColor = new Map();
+  const regionOf = (name, color) => {
+    if (!regionCol.has(name)) {
+      regionCol.set(name, regionCol.size);
+      regionColor.set(name, color);
+    }
+    return regionCol.get(name);
+  };
+  const regionHex = (r) => (r === 'tie' ? look.tie ?? look.shirt : r === 'shirt' ? look.shirt ?? look.sleeve : r === 'vest' ? look.vest ?? look.sleeve : look[r]);
+
+  const hairBox = { min: new THREE.Vector3(Infinity, Infinity, Infinity), max: new THREE.Vector3(-Infinity, -Infinity, -Infinity) };
+  const used = { skin: 0, hair: 0, outfit: 0, kept: 0, hidden: 0 };
+  const torso = { min: new THREE.Vector3(Infinity, Infinity, Infinity), max: new THREE.Vector3(-Infinity, -Infinity, -Infinity), pts: [] };
+
+  for (const [meshKey, mesh] of Object.entries(meshes)) {
+    const geo = mesh.geometry.clone();
+    mesh.geometry = geo;
+    const uv = geo.attributes.uv;
+    const pos = geo.attributes.position;
+    const bones = mesh.skeleton.bones;
+    const sIdx = geo.attributes.skinIndex;
+    const sW = geo.attributes.skinWeight;
+    const dominant = (k) => {
+      let best = 0, bw = -1;
+      for (let c = 0; c < 4; c++) {
+        const w = [sW.getX, sW.getY, sW.getZ, sW.getW][c].call(sW, k);
+        if (w > bw) { bw = w; best = [sIdx.getX, sIdx.getY, sIdx.getZ, sIdx.getW][c].call(sIdx, k); }
+      }
+      return bones[best]?.name ?? '';
+    };
+    const cellOf = (k) => [Math.floor(uv.getX(k) * 16), Math.floor(uv.getY(k) * 16)];
+    const rule = meshKey === 'body' ? rules.body : rules.head;
+    const n = uv.count;
+    const region = new Array(n).fill(null);
+    const bone = new Array(n);
+    for (let k = 0; k < n; k++) {
+      bone[k] = dominant(k);
+      const [gx, gy] = cellOf(k);
+      const r = rule(gx, gy, bone[k]);
+      if (meshKey === 'body' && bone[k] === 'torso') {
+        torso.min.set(Math.min(torso.min.x, pos.getX(k)), Math.min(torso.min.y, pos.getY(k)), Math.min(torso.min.z, pos.getZ(k)));
+        torso.max.set(Math.max(torso.max.x, pos.getX(k)), Math.max(torso.max.y, pos.getY(k)), Math.max(torso.max.z, pos.getZ(k)));
+        torso.pts.push([pos.getX(k), pos.getY(k), pos.getZ(k)]);
+      }
+      region[k] = r;
+    }
+
+    // Hair candidates: keep small components (eyes, mouth, glasses) and hide side buns when asked.
+    if (meshKey === 'head') {
+      const isCand = (k) => region[k] === 'hair?' || region[k] === 'hair';
+      for (const c of triangleComponents(geo, isCand)) {
+        const tiny = c.tris.length < 30;
+        const side = Math.abs((c.min.x + c.max.x) / 2) > 0.12 && (c.min.y + c.max.y) / 2 > 0.55;
+        for (const t of c.tris) for (let j = 0; j < 3; j++) {
+          const k = geo.index.array[t + j];
+          if (tiny && region[k] === 'hair?') region[k] = null;
+          else if (region[k] === 'hair?') region[k] = 'hair';
+        }
+        if (look.hideBuns && side && c.tris.length >= 30) c.hide = true;
+        if (!tiny && !c.hide) {
+          hairBox.min.min(c.min); hairBox.max.max(c.max);
+        }
+      }
+      // rebuild index without hidden components
+      if (look.hideBuns) {
+        const hide = new Set();
+        for (const c of triangleComponents(geo, isCand)) {
+          const side = Math.abs((c.min.x + c.max.x) / 2) > 0.12 && (c.min.y + c.max.y) / 2 > 0.55;
+          if (side && c.tris.length >= 30) c.tris.forEach((t) => hide.add(t));
+        }
+        if (hide.size) {
+          const arr = geo.index.array;
+          const out = [];
+          for (let t = 0; t < arr.length; t += 3) if (!hide.has(t)) out.push(arr[t], arr[t + 1], arr[t + 2]);
+          used.hidden += hide.size;
+          geo.setIndex(out);
+        }
+      }
+    }
+
+    for (let k = 0; k < n; k++) {
+      let r = region[k];
+      if (r === 'hair?') r = null;
+      if (!r) { used.kept++; continue; }
+      const [gx, gy] = cellOf(k);
+      const hex = regionHex(r);
+      if (!hex) { used.kept++; continue; }
+      const col = regionOf(r, hex);
+      const fx = uv.getX(k) * 16 - gx;
+      const fy = uv.getY(k) * 16 - gy;
+      uv.setXY(k, (col + fx) / 16, ((gy & 3) + fy) / 16);
+      if (r === 'skin') used.skin++;
+      else if (r === 'hair') used.hair++;
+      else used.outfit++;
+    }
+    uv.needsUpdate = true;
+  }
+
+  // Palette copy: base colormap + region ramps in rows 0..3.
+  const w = baseImage.width || 512;
+  const h = baseImage.height || 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(baseImage, 0, 0, w, h);
+  const cw = w / 16;
+  const ch = h / 16;
+  for (const [name, col] of regionCol) {
+    for (let i = 0; i < 4; i++) {
+      ctx.fillStyle = shadeHex(regionColor.get(name), 1 - 0.05 * i);
+      ctx.fillRect(col * cw, i * ch, cw, ch);
+    }
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.flipY = false;
+  texture.magFilter = THREE.NearestFilter;
+  texture.minFilter = THREE.NearestFilter;
+  texture.generateMipmaps = false;
+  texture.needsUpdate = true;
+  for (const mesh of Object.values(meshes)) {
+    const m = mesh.material.clone();
+    m.map = texture;
+    m.roughness = 0.85;
+    m.metalness = 0.03;
+    m.needsUpdate = true;
+    mesh.material = m;
+  }
+
+  // Identity geometry, attached to bones (positions taken from the rest pose).
+  const torsoBone = findBone(obj, 'torso');
+  const headBone = findBone(obj, 'head');
+  const stdMat = (hex) => new THREE.MeshStandardMaterial({ color: new THREE.Color(hex), roughness: 0.85, metalness: 0.03 });
+  const mk = (geo, hex, bone, p) => {
+    const m = new THREE.Mesh(geo, stdMat(hex));
+    m.name = 'role-identity';
+    m.position.copy(bone.worldToLocal(new THREE.Vector3(p[0], p[1], p[2])));
+    m.renderOrder = 1;
+    bone.add(m);
+    return m;
+  };
+  const slice = (y0, y1) => {
+    const mn = [Infinity, Infinity], mx = [-Infinity, -Infinity];
+    for (const [x, y, z] of torso.pts) if (y >= y0 && y <= y1) { mn[0] = Math.min(mn[0], x); mx[0] = Math.max(mx[0], x); mn[1] = Math.min(mn[1], z); mx[1] = Math.max(mx[1], z); }
+    return { cx: (mn[0] + mx[0]) / 2, cz: (mn[1] + mx[1]) / 2, w: mx[0] - mn[0], d: mx[1] - mn[1], ok: mx[0] > mn[0] };
+  };
+  const tH = torso.max.y - torso.min.y;
+  const yRef = torsoBone ? torsoBone.getWorldPosition(new THREE.Vector3()).y : torso.min.y;
+  const bs = torsoBone ? torsoBone.getWorldScale(new THREE.Vector3()).x : 1;
+  console.log(`look ${presetName}: torso y ${torso.min.y.toFixed(3)}..${torso.max.y.toFixed(3)} boneY ${yRef.toFixed(3)} boneScale ${bs.toFixed(3)} hair y ${hairBox.min.y.toFixed(2)}..${hairBox.max.y.toFixed(2)} used ${JSON.stringify(used)}`);
+  if (presetName === 'waiter' && torsoBone) {
+    const chest = slice(yRef + 0.08, yRef + 0.17);
+    if (chest.ok) {
+      const z = chest.cz + chest.d / 2;
+      mk(new THREE.BoxGeometry(0.092, 0.115, 0.025), look.shirt, torsoBone, [chest.cx, yRef + 0.122, z]);
+      for (const side of [-1, 1]) {
+        mk(new THREE.BoxGeometry(0.049, 0.044, 0.032), look.tie, torsoBone,
+          [chest.cx + side * 0.036, yRef + 0.15, z + 0.022]);
+      }
+      mk(new THREE.SphereGeometry(0.022, 8, 6), '#393946', torsoBone, [chest.cx, yRef + 0.15, z + 0.03]);
+    }
+  }
+  if (look.sash && torsoBone) {
+    const y = yRef + 0.041;
+    const s = slice(yRef + 0.0, yRef + 0.07);
+    if (s.ok) mk(new THREE.BoxGeometry(s.w + 0.022, 0.042, s.d + 0.022), look.sash, torsoBone, [s.cx, y, s.cz]);
+  }
+  if (look.scarf && torsoBone) {
+    const y = yRef + 0.163;
+    const s = slice(y - 0.03, y + 0.03);
+    if (s.ok) {
+      mk(new THREE.BoxGeometry(s.w + 0.045, 0.05, s.d + 0.045), look.scarf, torsoBone, [s.cx, y, s.cz]);
+      mk(new THREE.SphereGeometry(0.03, 10, 8), look.scarf, torsoBone, [s.cx + 0.025, y - 0.03, s.cz + s.d / 2 + 0.018]);
+    }
+  }
+  if (look.stripes && torsoBone) {
+    const y0 = yRef + 0.06;
+    const y1 = yRef + 0.16;
+    const zFront = torso.max.z + 0.004;
+    for (const sx of [-0.055, -0.018, 0.018, 0.055]) mk(new THREE.BoxGeometry(0.012, y1 - y0, 0.006), look.stripes, torsoBone, [sx, (y0 + y1) / 2, zFront]);
+  }
+  if (look.hairStyle === 'curly' && headBone && hairBox.max.y > -Infinity) {
+    const geo = new THREE.IcosahedronGeometry(0.058, 1);
+    const cx = (hairBox.min.x + hairBox.max.x) / 2, cz = (hairBox.min.z + hairBox.max.z) / 2;
+    const rx = (hairBox.max.x - hairBox.min.x) / 2, rz = (hairBox.max.z - hairBox.min.z) / 2;
+    const yTop = hairBox.max.y;
+    const ring = (y, f, count, phase = 0) => {
+      for (let i = 0; i < count; i++) {
+        const a = phase + (i / count) * Math.PI * 2;
+        const x = cx + Math.sin(a) * rx * f, z = cz + Math.cos(a) * rz * f;
+        if (z > cz + rz * 0.55 && y < yTop - 0.02) continue; // keep the face open
+        mk(geo, look.hair, headBone, [x, y, z]);
+      }
+    };
+    ring(yTop - 0.02, 1.0, 11);
+    ring(yTop - 0.1, 1.08, 9, 0.3);
+    ring(yTop + 0.03, 0.55, 6, 0.5);
+    mk(geo, look.hair, headBone, [cx, yTop + 0.06, cz]);
+  }
+  return { texture, regions: [...regionCol.keys()], used };
+}
+
+function tuneBodyMaterials(obj) {
+  obj.traverse((o) => {
+    if (!o.isMesh) return;
+    const mat = o.material.clone();
+    mat.roughness = 0.85;
+    mat.metalness = 0.03;
+    mat.needsUpdate = true;
+    o.material = mat;
+  });
+}
+
+function setDepthMaskOnly(obj) {
+  const occluderMat = new THREE.MeshBasicMaterial({
+    colorWrite: false,
+    depthWrite: true,
+    depthTest: true,
+  });
+  obj.traverse((o) => {
+    if (!o.isMesh) return;
+    o.material = occluderMat;
+    o.renderOrder = 0;
+  });
+}
+
+const MAX_SCREEN_ERR_DEG = 1.5;
+
+/** Human front axis from bone handedness: left x up (arm-left is on the character's left). */
+function measureHumanFront(obj) {
+  obj.rotation.set(0, 0, 0);
+  obj.updateMatrixWorld(true);
+  const l = findBone(obj, 'arm-left');
+  const r = findBone(obj, 'arm-right');
+  if (!l || !r) throw new Error('arm-left/arm-right bones missing, cannot verify front axis');
+  const pl = new THREE.Vector3();
+  const pr = new THREE.Vector3();
+  l.getWorldPosition(pl);
+  r.getWorldPosition(pr);
+  const left = pl.sub(pr);
+  return new THREE.Vector3(-left.z, 0, left.x).normalize(); // left x up
+}
+
+/** Pet front axis: centroid of the two 'pet-eye' groups relative to the origin, on the ground plane. */
+function measurePetFront(group) {
+  group.rotation.set(0, 0, 0);
+  group.updateMatrixWorld(true);
+  const c = new THREE.Vector3();
+  let n = 0;
+  const p = new THREE.Vector3();
+  group.traverse((o) => {
+    if (o.name === 'pet-eye') {
+      o.getWorldPosition(p);
+      c.add(p);
+      n++;
+    }
+  });
+  if (n < 2) throw new Error('pet eyes not found, cannot verify front axis');
+  c.multiplyScalar(1 / n);
+  return new THREE.Vector3(c.x, 0, c.z).normalize();
+}
+
+/**
+ * Snap a measured front vector to the nearest model axis (+Z, +X, -Z, -X). A model whose measured
+ * front is more than 5 deg from an axis is rejected (ambiguous). Returns { vec, offsetDeg, devDeg }.
+ */
+function resolveFront(label, measured) {
+  const m = (Math.atan2(measured.x, measured.z) * 180) / Math.PI;
+  const snapped = Math.round(m / 90) * 90;
+  const dev = Math.abs(m - snapped);
+  if (dev > 5) throw new Error(`${label}: measured front axis ${m.toFixed(1)} deg is not axis aligned`);
+  const r = (snapped * Math.PI) / 180;
+  return { vec: new THREE.Vector3(Math.sin(r), 0, Math.cos(r)), offsetDeg: snapped, devDeg: dev };
+}
+
+/**
+ * Project the forward vector on screen and return its angle (deg, y down). Throws when it differs
+ * more than MAX_SCREEN_ERR_DEG from the wanted dir angle (E=0, SE=45, S=90, ...).
+ */
+function checkScreenDir(label, root, frontLocal, cam, cellW, cellH, dirName) {
+  root.updateMatrixWorld(true);
+  const fw = frontLocal.clone().transformDirection(root.matrixWorld); // rotation only
+  const a = projectToCell(new THREE.Vector3(0, 0, 0), cam, cellW * 100, cellH * 100);
+  const b = projectToCell(fw.clone().multiplyScalar(0.3), cam, cellW * 100, cellH * 100);
+  const ang = ((Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI + 360) % 360;
+  const want = DIR_SCREEN_DEG[dirName];
+  let err = Math.abs(ang - want);
+  if (err > 180) err = 360 - err;
+  if (err > MAX_SCREEN_ERR_DEG) {
+    throw new Error(`${label} ${dirName}: forward projects at ${ang.toFixed(2)} deg on screen, wanted ${want}`);
+  }
+  return err;
+}
+
+function requireDirs(opts) {
+  const dirs = opts.dirs ?? ['SE', 'NE', 'NW', 'SW'];
+  for (const d of dirs) if (!(d in DIR_SCREEN_DEG)) throw new Error(`unknown dir ${d}`);
+  return dirs;
+}
+
+function planGrid(label, opts, dirs) {
+  const { rows, cols } = atlasGrid(opts.clips, dirs.length, opts.cols);
+  const errs = validateClipLayout(label, opts.clips, dirs.length, cols, rows);
+  if (errs.length) throw new Error(errs.join('; '));
+  return { rows, cols };
+}
+
+/** waiter / chef from the job key (waiter, chef.hat.susam ...); null for guests. */
+function roleOfKey(key = '') {
+  return key === 'waiter' || key.startsWith('waiter.') ? 'waiter' : key === 'chef' || key.startsWith('chef.') ? 'chef' : null;
+}
+
+function attachWearables(obj, wearables = {}, renderOrder = 1, role = null) {
+  const headBone = findBone(obj, 'head');
+  const torsoBone = findBone(obj, 'torso');
+  const legL = findBone(obj, 'leg-left');
+  const legR = findBone(obj, 'leg-right');
+
+  const markOrder = (group) => {
+    group.traverse((n) => {
+      if (n.isMesh) n.renderOrder = renderOrder;
+    });
+  };
+
+  if (wearables.hat && headBone) {
+    const hat = createHatMesh(wearables.hat, { role });
+    markOrder(hat);
+    headBone.add(hat);
+  }
+  if (wearables.apron && torsoBone) {
+    const apron = createApronMesh(wearables.apron, { role });
+    markOrder(apron);
+    torsoBone.add(apron);
+  }
+  if (wearables.shoes && legL && legR) {
+    const sL = createShoeMesh(wearables.shoes, 'left');
+    const sR = createShoeMesh(wearables.shoes, 'right');
+    markOrder(sL);
+    markOrder(sR);
+    legL.add(sL);
+    legR.add(sR);
+  }
+}
+
+/**
+ * Render an animated Kenney character OR a depth-masked wearable layer atlas.
+ * Returns { dataUrl, width, height, anchors? }.
+ */
+window.renderCharacterAtlas = async (opts) => {
+  const gltf = await loadGLTF(opts.model);
+  const [cellW, cellH] = opts.cell ?? [128, 128];
+  const [footX, footY] = opts.foot ?? [64, 108];
+  const dirs = requireDirs(opts);
+  const pitchDeg = opts.pitchDeg ?? 40;
+  // Calibrated viewH = 1.06 keeps tallest hat (chef+bogaz ~0.92 world units) at ~94px
+  // above footY=108 -> top around y=14px (>=4px margin), bottom shoes around y=116px (>=4px margin)!
+  const viewH = opts.viewH ?? 1.06;
+
+  // Physical grid from clip definitions: row = clip.row + dirIndex, col = colStart + frame.
+  const { rows: totalRows, cols: maxCols } = planGrid(opts.key ?? 'character', opts, dirs);
+
+  const atlasW = maxCols * cellW;
+  const atlasH = totalRows * cellH;
+  const atlas = document.createElement('canvas');
+  atlas.width = atlasW;
+  atlas.height = atlasH;
+  const actx = atlas.getContext('2d');
+  actx.clearRect(0, 0, atlasW, atlasH);
+  renderer.setSize(cellW, cellH, false);
+
+  const scene = setupStudioScene(opts.palette);
+  const obj = SkeletonUtils.clone(gltf.scene);
+  scene.add(obj);
+
+  const role = roleOfKey(opts.key);
+  // Identity geometry (sash, scarf, curls ...) is built for layers too so that it occludes the clothing.
+  const lookPreset = opts.colormapPreset ?? (opts.depthMaskOnly ? role : null);
+  if (lookPreset) applyRoleLook(obj, lookPreset);
+  else tuneBodyMaterials(obj);
+  if (opts.depthMaskOnly) setDepthMaskOnly(obj);
+  attachWearables(obj, opts.wearables, 1, role);
+
+  // Optional held props (tray for waiter carry, spoon for chef cook) — only on base role!
+  const torsoBone = findBone(obj, 'torso');
+  const armLBone = findBone(obj, 'arm-left');
+  const armRBone = findBone(obj, 'arm-right');
+
+  let trayMesh = null;
+  let trayAnchorObj = null;
+  if (!opts.depthMaskOnly && opts.hasTray && torsoBone) {
+    trayMesh = createServingTrayMesh();
+    trayMesh.visible = false;
+    // Tray sits cleanly in front of outstretched holding-both hands
+    trayMesh.position.set(0, 0.2, 0.215); // Claude tam_01: göğüs hizası, ayakları örtmesin
+    torsoBone.add(trayMesh);
+
+    trayAnchorObj = new THREE.Object3D();
+    // Top surface center of tray where Neon-2 places food plate
+    trayAnchorObj.position.set(0, 0.025, 0);
+    trayMesh.add(trayAnchorObj);
+  }
+
+  let spoonMesh = null;
+  let handAnchorObj = null;
+  if (!opts.depthMaskOnly && opts.hasHandAnchor && armRBone) {
+    spoonMesh = createCookSpoonMesh();
+    spoonMesh.visible = false;
+    spoonMesh.position.set(-0.04, -0.05, 0.11);
+    spoonMesh.rotation.x = 0.65;
+    armRBone.add(spoonMesh);
+
+    handAnchorObj = new THREE.Object3D();
+    handAnchorObj.position.set(-0.04, -0.02, 0.15);
+    armRBone.add(handAnchorObj);
+  }
+
+  const cam = makeCalibratedCamera({ cellW, cellH, footX, footY, viewH, pitchDeg });
+  const mixer = new THREE.AnimationMixer(obj);
+
+  // Verify the human model's front axis (must be +Z for Kenney characters) and keep any offset.
+  const frontRes = resolveFront(opts.key ?? 'character', measureHumanFront(obj));
+  const frontLocal = frontRes.vec;
+  const frontOff = frontRes.offsetDeg;
+  const screenErr = {};
+
+  // Prepare anchors arrays (row-major, length = totalRows * maxCols, null for empty/non-matching cells)
+  const anchors = {};
+  if (opts.hasTray && !opts.depthMaskOnly) {
+    anchors.tray = new Array(totalRows * maxCols).fill(null);
+  }
+  if (opts.hasHandAnchor && !opts.depthMaskOnly) {
+    anchors.hand = new Array(totalRows * maxCols).fill(null);
+  }
+
+  const tmpVec = new THREE.Vector3();
+
+  for (const c of opts.clips) {
+    if (c.aliasOnly) continue; // Clip aliases an already-rendered row
+    const clip = resolveClip(gltf, c);
+    const isCarry = c.name === 'carry';
+    const isCook = c.name === 'cook';
+
+    if (trayMesh) trayMesh.visible = isCarry;
+    if (spoonMesh) spoonMesh.visible = isCook;
+
+    for (let di = 0; di < dirs.length; di++) {
+      const dirName = dirs[di];
+      const yaw = dirYawDeg(dirName, pitchDeg) - frontOff;
+      obj.rotation.y = THREE.MathUtils.degToRad(yaw);
+      screenErr[dirName] = checkScreenDir(opts.key ?? 'character', obj, frontLocal, cam, cellW, cellH, dirName);
+
+      mixer.stopAllAction();
+      const act = mixer.clipAction(clip);
+      act.reset().play();
+
+      for (let f = 0; f < c.frames; f++) {
+        // Sample evenly across loop cycle (offset phase slightly if requested)
+        const phaseOffset = c.phaseOffset ?? (isCarry ? 0.125 : 0);
+        const frac = c.frames === 1 ? 0 : ((f / c.frames) + phaseOffset) % 1;
+        const t = frac * clip.duration;
+        mixer.setTime(t);
+        obj.position.y = c.yLift ?? 0;
+        obj.updateMatrixWorld(true);
+
+        // If seated, raise slightly only if needed; keep root anchored cleanly on foot
+        renderer.setClearColor(0x000000, 0);
+        renderer.render(scene, cam);
+        const { row, col } = physicalCell(c, di, f);
+        actx.drawImage(renderer.domElement, col * cellW, row * cellH);
+
+        const cellIdx = row * maxCols + col;
+        if (isCarry && trayAnchorObj && anchors.tray) {
+          trayAnchorObj.getWorldPosition(tmpVec);
+          anchors.tray[cellIdx] = projectToCell(tmpVec, cam, cellW, cellH);
+        }
+        if (isCook && handAnchorObj && anchors.hand) {
+          handAnchorObj.getWorldPosition(tmpVec);
+          anchors.hand[cellIdx] = projectToCell(tmpVec, cam, cellW, cellH);
+        }
+      }
+    }
+  }
+
+  const out = {
+    dataUrl: atlas.toDataURL('image/png'),
+    width: atlasW,
+    height: atlasH,
+    cols: maxCols,
+    rows: totalRows,
+    front: { axis: [frontLocal.x, frontLocal.z], offsetDeg: frontOff, measuredDevDeg: Number(frontRes.devDeg.toFixed(2)) },
+    maxScreenErrDeg: Math.max(...Object.values(screenErr)),
+  };
+  if (Object.keys(anchors).length > 0) out.anchors = anchors;
+  return out;
+};
+
+/**
+ * Render an animated procedural 3D pet atlas (128x128, 4 dirs, idle + follow).
+ */
+window.renderPetAtlas = async (opts) => {
+  const { createPetRig } = await getPetsMod();
+  const [cellW, cellH] = opts.cell ?? [128, 128];
+  const [footX, footY] = opts.foot ?? [64, 108];
+  const dirs = requireDirs(opts);
+  const pitchDeg = opts.pitchDeg ?? 40;
+  const viewH = opts.viewH ?? 1.06;
+  const { rows: totalRows, cols: maxCols } = planGrid(opts.key ?? opts.petId, opts, dirs);
+
+  const atlasW = maxCols * cellW;
+  const atlasH = totalRows * cellH;
+  const atlas = document.createElement('canvas');
+  atlas.width = atlasW;
+  atlas.height = atlasH;
+  const actx = atlas.getContext('2d');
+  actx.clearRect(0, 0, atlasW, atlasH);
+  renderer.setSize(cellW, cellH, false);
+
+  const scene = setupStudioScene(opts.palette);
+  const rig = createPetRig(opts.petId);
+  scene.add(rig.group);
+
+  const cam = makeCalibratedCamera({ cellW, cellH, footX, footY, viewH, pitchDeg });
+
+  // Verify the pet's front axis separately from the humans' (procedural rigs are built facing +Z).
+  const frontRes = resolveFront(opts.petId, measurePetFront(rig.group));
+  const frontLocal = frontRes.vec;
+  const frontOff = frontRes.offsetDeg;
+  const screenErr = {};
+
+  for (const c of opts.clips) {
+    for (let di = 0; di < dirs.length; di++) {
+      const yaw = dirYawDeg(dirs[di], pitchDeg) - frontOff;
+      rig.group.rotation.y = THREE.MathUtils.degToRad(yaw);
+      screenErr[dirs[di]] = checkScreenDir(opts.petId, rig.group, frontLocal, cam, cellW, cellH, dirs[di]);
+      for (let f = 0; f < c.frames; f++) {
+        const phase = c.frames === 1 ? 0 : f / c.frames;
+        rig.pose(c.name, phase);
+        rig.group.updateMatrixWorld(true);
+        renderer.setClearColor(0x000000, 0);
+        renderer.render(scene, cam);
+        const { row, col } = physicalCell(c, di, f);
+        actx.drawImage(renderer.domElement, col * cellW, row * cellH);
+      }
+    }
+  }
+
+  return {
+    dataUrl: atlas.toDataURL('image/png'),
+    width: atlasW,
+    height: atlasH,
+    cols: maxCols,
+    rows: totalRows,
+    front: { axis: [frontLocal.x, frontLocal.z], offsetDeg: frontOff, measuredDevDeg: Number(frontRes.devDeg.toFixed(2)) },
+    maxScreenErrDeg: Math.max(...Object.values(screenErr)),
+  };
+};
+
+/**
+ * Auto-fit camera tightly around a 3D model's projected 2D bounding box with guaranteed padding,
+ * or use calibrated foot projection for grounded furniture!
+ */
+function renderCenteredStatic(scene, group, cellW, cellH, pitchDeg, yawDeg, paddingFrac = 0.1, tight = false) {
+  group.rotation.y = THREE.MathUtils.degToRad(yawDeg);
+  group.updateMatrixWorld(true);
+
+  const box = new THREE.Box3().setFromObject(group);
+  const center = new THREE.Vector3();
+  box.getCenter(center);
+
+  // Sample all 8 corners of world bounding box in camera view basis
+  const pitch = THREE.MathUtils.degToRad(pitchDeg);
+  const camTmp = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 100);
+  camTmp.position.set(center.x, center.y + Math.sin(pitch) * 12, center.z + Math.cos(pitch) * 12);
+  camTmp.lookAt(center);
+  camTmp.updateMatrixWorld(true);
+  const invView = camTmp.matrixWorldInverse;
+
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  const corners = [
+    new THREE.Vector3(box.min.x, box.min.y, box.min.z),
+    new THREE.Vector3(box.min.x, box.min.y, box.max.z),
+    new THREE.Vector3(box.min.x, box.max.y, box.min.z),
+    new THREE.Vector3(box.min.x, box.max.y, box.max.z),
+    new THREE.Vector3(box.max.x, box.min.y, box.min.z),
+    new THREE.Vector3(box.max.x, box.min.y, box.max.z),
+    new THREE.Vector3(box.max.x, box.max.y, box.min.z),
+    new THREE.Vector3(box.max.x, box.max.y, box.max.z),
+  ];
+  for (const pt of corners) {
+    pt.applyMatrix4(invView);
+    if (pt.x < minX) minX = pt.x;
+    if (pt.x > maxX) maxX = pt.x;
+    if (pt.y < minY) minY = pt.y;
+    if (pt.y > maxY) maxY = pt.y;
+  }
+
+  const spanX = Math.max(0.01, maxX - minX);
+  const spanY = Math.max(0.01, maxY - minY);
+  const aspect = cellW / cellH;
+  const fill = 1 - paddingFrac * 2;
+  const halfH = Math.max(spanY / (2 * fill), spanX / (2 * fill * aspect));
+  const halfW = halfH * aspect;
+
+  // Center exact projected bbox midpoint
+  const midX = (minX + maxX) * 0.5;
+  const midY = (minY + maxY) * 0.5;
+
+  const cam = new THREE.OrthographicCamera(
+    midX - halfW,
+    midX + halfW,
+    midY + halfH,
+    midY - halfH,
+    0.01,
+    100
+  );
+  cam.position.copy(camTmp.position);
+  cam.quaternion.copy(camTmp.quaternion);
+  cam.updateMatrixWorld(true);
+  cam.updateProjectionMatrix();
+
+  renderer.setSize(cellW, cellH, false);
+  renderer.setClearColor(0x000000, 0);
+  renderer.render(scene, cam);
+
+  if (tight) {
+    // Second pass: fit the camera to the REAL rendered silhouette (alpha bbox) so collection icons
+    // fill the cell instead of the loose 3D bounding box.
+    const probe = document.createElement('canvas');
+    probe.width = cellW;
+    probe.height = cellH;
+    const pctx = probe.getContext('2d', { willReadFrequently: true });
+    pctx.drawImage(renderer.domElement, 0, 0);
+    const data = pctx.getImageData(0, 0, cellW, cellH).data;
+    let x0 = cellW, y0 = cellH, x1 = -1, y1 = -1;
+    for (let y = 0; y < cellH; y++) {
+      for (let x = 0; x < cellW; x++) {
+        if (data[(y * cellW + x) * 4 + 3] > 8) {
+          if (x < x0) x0 = x;
+          if (x > x1) x1 = x;
+          if (y < y0) y0 = y;
+          if (y > y1) y1 = y;
+        }
+      }
+    }
+    if (x1 >= 0) {
+      const fw = cam.right - cam.left;
+      const fh = cam.top - cam.bottom;
+      const cx0 = cam.left + (x0 / cellW) * fw;
+      const cx1 = cam.left + ((x1 + 1) / cellW) * fw;
+      const cy1 = cam.top - (y0 / cellH) * fh;
+      const cy0 = cam.top - ((y1 + 1) / cellH) * fh;
+      const spanX2 = Math.max(0.001, cx1 - cx0);
+      const spanY2 = Math.max(0.001, cy1 - cy0);
+      const halfH2 = Math.max(spanY2 / (2 * fill), spanX2 / (2 * fill * aspect));
+      const halfW2 = halfH2 * aspect;
+      const mx = (cx0 + cx1) * 0.5;
+      const my = (cy0 + cy1) * 0.5;
+      cam.left = mx - halfW2;
+      cam.right = mx + halfW2;
+      cam.top = my + halfH2;
+      cam.bottom = my - halfH2;
+      cam.updateProjectionMatrix();
+      renderer.setClearColor(0x000000, 0);
+      renderer.render(scene, cam);
+    }
+  }
+  return renderer.domElement.toDataURL('image/png');
+}
+
+/**
+ * Render static 3D asset: food icon, wearable/pet collection icon, room prop, furniture, crate, key, or bg.
+ */
+window.renderStaticAsset = async (opts) => {
+  const [cellW, cellH] = opts.cell;
+  const [footX, footY] = opts.foot;
+  const pitchDeg = opts.pitchDeg ?? 40;
+  const yawDeg = opts.yawDeg ?? 35;
+
+  if (opts.kind === 'room_bg') {
+    if (opts.palette && PAL.setPalettePreset) PAL.setPalettePreset(opts.palette);
+    const canvas = document.createElement('canvas');
+    canvas.width = cellW;
+    canvas.height = cellH;
+    const cm = opts.modelId ? await getCityMod() : null;
+    if (cm && cm.isCityModelId(opts.modelId)) {
+      cm.renderCityRoomBg(opts.modelId, canvas, renderer); // jp, us, de, es, br
+    } else {
+      const rm = await getRoomMod();
+      rm.renderRoomTrBg(canvas, renderer, { palette: opts.palette }); // Kadikoy (room.tr.bg)
+    }
+    return { dataUrl: canvas.toDataURL('image/png'), width: cellW, height: cellH };
+  }
+
+  const scene = setupStudioScene(opts.palette);
+  let group;
+
+  if (opts.kind === 'food') {
+    const fm = await getFoodsMod();
+    group = fm.createFoodModel(opts.modelId);
+  } else if (opts.kind === 'wearable_icon') {
+    if (opts.slot === 'hat') {
+      group = createHatMesh(opts.variant);
+    } else if (opts.slot === 'apron') {
+      group = createApronMesh(opts.variant, true);
+    } else if (opts.slot === 'shoes') {
+      group = new THREE.Group();
+      const sL = createShoeMesh(opts.variant, 'left');
+      const sR = createShoeMesh(opts.variant, 'right');
+      sL.position.set(-0.085, 0, -0.02);
+      sL.rotation.y = 0.14;
+      sR.position.set(0.085, 0, 0.03);
+      sR.rotation.y = -0.18;
+      group.add(sL, sR);
+    } else if (opts.slot === 'pet') {
+      const pm = await getPetsMod();
+      group = pm.createPetIconModel(opts.variant);
+    }
+  } else if (opts.kind === 'room_prop') {
+    const cm = await getCityMod();
+    if (cm.isCityModelId(opts.modelId)) {
+      group = cm.createCityModel(opts.modelId); // station_<cc>_N
+    } else {
+      const rm = await getRoomMod();
+      group = rm.createRoomModel(opts.modelId);
+    }
+  } else {
+    throw new Error('Unknown static kind: ' + opts.kind);
+  }
+
+  scene.add(group);
+
+  let dataUrl;
+  if (opts.grounded && opts.viewH) {
+    // Grounded furniture/equipment projected with exact foot point (footX, footY)
+    group.rotation.y = THREE.MathUtils.degToRad(yawDeg);
+    group.updateMatrixWorld(true);
+    const cam = makeCalibratedCamera({ cellW, cellH, footX, footY, viewH: opts.viewH, pitchDeg });
+    renderer.setSize(cellW, cellH, false);
+    renderer.setClearColor(0x000000, 0);
+    renderer.render(scene, cam);
+    dataUrl = renderer.domElement.toDataURL('image/png');
+  } else {
+    dataUrl = renderCenteredStatic(
+      scene, group, cellW, cellH, pitchDeg, yawDeg, opts.paddingFrac ?? 0.1,
+      opts.kind === 'wearable_icon' // collection icons: fit to the real silhouette
+    );
+  }
+
+  return { dataUrl, width: cellW, height: cellH };
+};
+
+window.ready = true;
+</script>
+</body>
+</html>

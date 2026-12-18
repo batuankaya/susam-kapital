@@ -1,0 +1,2266 @@
+{
+  "contract": "wave1",
+  "outDir": "app/assets/tur3",
+  "clean": false,
+  "palette": "A",
+  "iconAliases": {
+    "food_simit": "dish.tr.0",
+    "food_midye_dolma": "dish.tr.1",
+    "food_doner_durum": "dish.tr.2",
+    "food_lahmacun": "dish.tr.3",
+    "food_baklava": "dish.tr.4",
+    "food_iskender_kebap": "dish.tr.5",
+    "food.0.simit": "dish.tr.0",
+    "food.0.midye_dolma": "dish.tr.1",
+    "food.0.doner_durum": "dish.tr.2",
+    "food.0.lahmacun": "dish.tr.3",
+    "food.0.baklava": "dish.tr.4",
+    "food.0.iskender_kebap": "dish.tr.5",
+    "crate_copper_closed": "crate.copper.closed",
+    "crate_copper_open": "crate.copper.open",
+    "crate_cini_closed": "crate.cini.closed",
+    "crate_cini_open": "crate.cini.open",
+    "key_copper": "key.copper",
+    "key_cini": "key.cini",
+    "icon_lock": "icon.lock",
+    "icon_tip": "icon.tip",
+    "serce": "pet.serce",
+    "tekir": "pet.tekir",
+    "marti": "pet.marti",
+    "pet_serce": "pet.serce",
+    "pet_tekir": "pet.tekir",
+    "pet_marti": "pet.marti"
+  },
+  "jobs": [
+    {
+      "key": "room.tr.bg",
+      "type": "static",
+      "kind": "room_bg",
+      "file": "room_tr_bg.png",
+      "cell": [
+        750,
+        920
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "density": 2
+    },
+    {
+      "key": "prop.oven_stone",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "oven_stone",
+      "file": "prop_oven_stone.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        224
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08
+    },
+    {
+      "key": "prop.sign_susam",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "sign_susam",
+      "file": "prop_sign_susam.png",
+      "cell": [
+        192,
+        128
+      ],
+      "foot": [
+        96,
+        112
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08
+    },
+    {
+      "key": "prop.table",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "table_open",
+      "file": "prop_table.png",
+      "cell": [
+        160,
+        108
+      ],
+      "foot": [
+        80,
+        74
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08
+    },
+    {
+      "key": "prop.table_locked",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "table_locked",
+      "file": "prop_table_locked.png",
+      "cell": [
+        160,
+        108
+      ],
+      "foot": [
+        80,
+        74
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08
+    },
+    {
+      "key": "prop.chair_back",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "chair_back",
+      "file": "prop_chair_back.png",
+      "cell": [
+        72,
+        84
+      ],
+      "foot": [
+        36,
+        68
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.1
+    },
+    {
+      "key": "prop.chair_front",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "chair_front",
+      "file": "prop_chair_front.png",
+      "cell": [
+        72,
+        84
+      ],
+      "foot": [
+        36,
+        68
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "grounded": true,
+      "viewH": 1.15
+    },
+    {
+      "key": "prop.chair_front_backrest",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "chair_front_backrest",
+      "file": "prop_chair_front_backrest.png",
+      "cell": [
+        72,
+        84
+      ],
+      "foot": [
+        36,
+        68
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "grounded": true,
+      "viewH": 1.15
+    },
+    {
+      "key": "prop.counter_front",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "counter_prep",
+      "file": "prop_counter_front.png",
+      "cell": [
+        660,
+        88
+      ],
+      "foot": [
+        330,
+        76
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.07
+    },
+    {
+      "key": "prop.shelf",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "pass_shelf",
+      "file": "prop_shelf.png",
+      "cell": [
+        580,
+        56
+      ],
+      "foot": [
+        290,
+        44
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08
+    },
+    {
+      "key": "prop.slot_locked",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_locked",
+      "file": "prop_slot_locked.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08
+    },
+    {
+      "key": "equip.tr.0",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_tr_1",
+      "file": "equip_tr_0.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08
+    },
+    {
+      "key": "equip.tr.1",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_tr_2",
+      "file": "equip_tr_1.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08
+    },
+    {
+      "key": "equip.tr.2",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_tr_3",
+      "file": "equip_tr_2.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08
+    },
+    {
+      "key": "equip.tr.3",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_tr_4",
+      "file": "equip_tr_3.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08
+    },
+    {
+      "key": "equip.tr.4",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_tr_5",
+      "file": "equip_tr_4.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08
+    },
+    {
+      "key": "equip.tr.5",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_tr_6",
+      "file": "equip_tr_5.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08
+    },
+    {
+      "key": "dish.tr.0",
+      "type": "static",
+      "kind": "food",
+      "modelId": "food_tr_1",
+      "file": "dish_tr_0.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "yawDeg": 35,
+      "paddingFrac": 0.09
+    },
+    {
+      "key": "dish.tr.1",
+      "type": "static",
+      "kind": "food",
+      "modelId": "food_tr_2",
+      "file": "dish_tr_1.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "yawDeg": 35,
+      "paddingFrac": 0.09
+    },
+    {
+      "key": "dish.tr.2",
+      "type": "static",
+      "kind": "food",
+      "modelId": "food_tr_3",
+      "file": "dish_tr_2.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "yawDeg": 35,
+      "paddingFrac": 0.09
+    },
+    {
+      "key": "dish.tr.3",
+      "type": "static",
+      "kind": "food",
+      "modelId": "food_tr_4",
+      "file": "dish_tr_3.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "yawDeg": 35,
+      "paddingFrac": 0.09
+    },
+    {
+      "key": "dish.tr.4",
+      "type": "static",
+      "kind": "food",
+      "modelId": "food_tr_5",
+      "file": "dish_tr_4.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "yawDeg": 35,
+      "paddingFrac": 0.09
+    },
+    {
+      "key": "dish.tr.5",
+      "type": "static",
+      "kind": "food",
+      "modelId": "food_tr_6",
+      "file": "dish_tr_5.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "yawDeg": 35,
+      "paddingFrac": 0.09
+    },
+    {
+      "key": "icon.lock",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "icon_lock",
+      "file": "icon_lock.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        64
+      ],
+      "density": 4,
+      "yawDeg": 20,
+      "paddingFrac": 0.1
+    },
+    {
+      "key": "icon.tip",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "icon_tip",
+      "file": "icon_tip.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        64
+      ],
+      "density": 4,
+      "yawDeg": 30,
+      "paddingFrac": 0.1
+    },
+    {
+      "key": "crate.copper.closed",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "crate_copper_closed",
+      "file": "crate_copper_closed.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "yawDeg": 32,
+      "paddingFrac": 0.1
+    },
+    {
+      "key": "crate.copper.open",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "crate_copper_open",
+      "file": "crate_copper_open.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "yawDeg": 32,
+      "paddingFrac": 0.1
+    },
+    {
+      "key": "crate.cini.closed",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "crate_cini_closed",
+      "file": "crate_cini_closed.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "yawDeg": 32,
+      "paddingFrac": 0.1
+    },
+    {
+      "key": "crate.cini.open",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "crate_cini_open",
+      "file": "crate_cini_open.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "yawDeg": 32,
+      "paddingFrac": 0.1
+    },
+    {
+      "key": "key.copper",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "key_copper",
+      "file": "key_copper.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        64
+      ],
+      "density": 4,
+      "yawDeg": 25,
+      "paddingFrac": 0.1
+    },
+    {
+      "key": "key.cini",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "key_cini",
+      "file": "key_cini.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        64
+      ],
+      "density": 4,
+      "yawDeg": 25,
+      "paddingFrac": 0.1
+    },
+    {
+      "key": "item_hat_susam",
+      "type": "static",
+      "kind": "wearable_icon",
+      "slot": "hat",
+      "variant": "susam",
+      "file": "item_hat_susam.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "yawDeg": 30,
+      "paddingFrac": 0.12
+    },
+    {
+      "key": "item_hat_lale",
+      "type": "static",
+      "kind": "wearable_icon",
+      "slot": "hat",
+      "variant": "lale",
+      "file": "item_hat_lale.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "yawDeg": 30,
+      "paddingFrac": 0.12
+    },
+    {
+      "key": "item_hat_bogaz",
+      "type": "static",
+      "kind": "wearable_icon",
+      "slot": "hat",
+      "variant": "bogaz",
+      "file": "item_hat_bogaz.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "yawDeg": 30,
+      "paddingFrac": 0.12
+    },
+    {
+      "key": "item_apron_susam",
+      "type": "static",
+      "kind": "wearable_icon",
+      "slot": "apron",
+      "variant": "susam",
+      "file": "item_apron_susam.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "yawDeg": 22,
+      "paddingFrac": 0.12
+    },
+    {
+      "key": "item_apron_lale",
+      "type": "static",
+      "kind": "wearable_icon",
+      "slot": "apron",
+      "variant": "lale",
+      "file": "item_apron_lale.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "yawDeg": 22,
+      "paddingFrac": 0.12
+    },
+    {
+      "key": "item_apron_bogaz",
+      "type": "static",
+      "kind": "wearable_icon",
+      "slot": "apron",
+      "variant": "bogaz",
+      "file": "item_apron_bogaz.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "yawDeg": 22,
+      "paddingFrac": 0.12
+    },
+    {
+      "key": "item_shoes_susam",
+      "type": "static",
+      "kind": "wearable_icon",
+      "slot": "shoes",
+      "variant": "susam",
+      "file": "item_shoes_susam.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "yawDeg": 30,
+      "paddingFrac": 0.12
+    },
+    {
+      "key": "item_shoes_lale",
+      "type": "static",
+      "kind": "wearable_icon",
+      "slot": "shoes",
+      "variant": "lale",
+      "file": "item_shoes_lale.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "yawDeg": 30,
+      "paddingFrac": 0.12
+    },
+    {
+      "key": "item_shoes_bogaz",
+      "type": "static",
+      "kind": "wearable_icon",
+      "slot": "shoes",
+      "variant": "bogaz",
+      "file": "item_shoes_bogaz.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "yawDeg": 30,
+      "paddingFrac": 0.12
+    },
+    {
+      "key": "item_pet_serce",
+      "type": "static",
+      "kind": "wearable_icon",
+      "slot": "pet",
+      "variant": "pet_serce",
+      "file": "item_pet_serce.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "yawDeg": 35,
+      "paddingFrac": 0.12
+    },
+    {
+      "key": "item_pet_tekir",
+      "type": "static",
+      "kind": "wearable_icon",
+      "slot": "pet",
+      "variant": "pet_tekir",
+      "file": "item_pet_tekir.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "yawDeg": 35,
+      "paddingFrac": 0.12
+    },
+    {
+      "key": "item_pet_marti",
+      "type": "static",
+      "kind": "wearable_icon",
+      "slot": "pet",
+      "variant": "pet_marti",
+      "file": "item_pet_marti.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 4,
+      "yawDeg": 35,
+      "paddingFrac": 0.12
+    },
+    {
+      "key": "waiter",
+      "type": "character",
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-d.glb",
+      "file": "waiter.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "colormapPreset": "waiter",
+      "wearables": {
+        "shoes": "default"
+      },
+      "hasTray": true,
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "carry",
+          "source": "carry",
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "cols": 14
+    },
+    {
+      "key": "chef",
+      "type": "character",
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-f.glb",
+      "file": "chef.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "colormapPreset": "chef",
+      "wearables": {
+        "hat": "default_chef",
+        "apron": "default_chef",
+        "shoes": "default"
+      },
+      "hasHandAnchor": true,
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "cook",
+          "source": "interact-right",
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "cols": 8
+    },
+    {
+      "key": "waiter.hat.susam",
+      "type": "character",
+      "depthMaskOnly": true,
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-d.glb",
+      "file": "waiter.hat.susam.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "wearables": {
+        "hat": "susam"
+      },
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "carry",
+          "source": "carry",
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "cols": 14
+    },
+    {
+      "key": "waiter.hat.lale",
+      "type": "character",
+      "depthMaskOnly": true,
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-d.glb",
+      "file": "waiter.hat.lale.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "wearables": {
+        "hat": "lale"
+      },
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "carry",
+          "source": "carry",
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "cols": 14
+    },
+    {
+      "key": "waiter.hat.bogaz",
+      "type": "character",
+      "depthMaskOnly": true,
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-d.glb",
+      "file": "waiter.hat.bogaz.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "wearables": {
+        "hat": "bogaz"
+      },
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "carry",
+          "source": "carry",
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "cols": 14
+    },
+    {
+      "key": "waiter.apron.susam",
+      "type": "character",
+      "depthMaskOnly": true,
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-d.glb",
+      "file": "waiter.apron.susam.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "wearables": {
+        "apron": "susam"
+      },
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "carry",
+          "source": "carry",
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "cols": 14
+    },
+    {
+      "key": "waiter.apron.lale",
+      "type": "character",
+      "depthMaskOnly": true,
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-d.glb",
+      "file": "waiter.apron.lale.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "wearables": {
+        "apron": "lale"
+      },
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "carry",
+          "source": "carry",
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "cols": 14
+    },
+    {
+      "key": "waiter.apron.bogaz",
+      "type": "character",
+      "depthMaskOnly": true,
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-d.glb",
+      "file": "waiter.apron.bogaz.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "wearables": {
+        "apron": "bogaz"
+      },
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "carry",
+          "source": "carry",
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "cols": 14
+    },
+    {
+      "key": "waiter.shoes.susam",
+      "type": "character",
+      "depthMaskOnly": true,
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-d.glb",
+      "file": "waiter.shoes.susam.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "wearables": {
+        "shoes": "susam"
+      },
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "carry",
+          "source": "carry",
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "cols": 14
+    },
+    {
+      "key": "waiter.shoes.lale",
+      "type": "character",
+      "depthMaskOnly": true,
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-d.glb",
+      "file": "waiter.shoes.lale.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "wearables": {
+        "shoes": "lale"
+      },
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "carry",
+          "source": "carry",
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "cols": 14
+    },
+    {
+      "key": "waiter.shoes.bogaz",
+      "type": "character",
+      "depthMaskOnly": true,
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-d.glb",
+      "file": "waiter.shoes.bogaz.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "wearables": {
+        "shoes": "bogaz"
+      },
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "carry",
+          "source": "carry",
+          "row": 0,
+          "colStart": 8,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "cols": 14
+    },
+    {
+      "key": "chef.hat.susam",
+      "type": "character",
+      "depthMaskOnly": true,
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-f.glb",
+      "file": "chef.hat.susam.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "wearables": {
+        "hat": "susam"
+      },
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "cook",
+          "source": "interact-right",
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "cols": 8
+    },
+    {
+      "key": "chef.hat.lale",
+      "type": "character",
+      "depthMaskOnly": true,
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-f.glb",
+      "file": "chef.hat.lale.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "wearables": {
+        "hat": "lale"
+      },
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "cook",
+          "source": "interact-right",
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "cols": 8
+    },
+    {
+      "key": "chef.hat.bogaz",
+      "type": "character",
+      "depthMaskOnly": true,
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-f.glb",
+      "file": "chef.hat.bogaz.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "wearables": {
+        "hat": "bogaz"
+      },
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "cook",
+          "source": "interact-right",
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "cols": 8
+    },
+    {
+      "key": "chef.apron.susam",
+      "type": "character",
+      "depthMaskOnly": true,
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-f.glb",
+      "file": "chef.apron.susam.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "wearables": {
+        "apron": "susam"
+      },
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "cook",
+          "source": "interact-right",
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "cols": 8
+    },
+    {
+      "key": "chef.apron.lale",
+      "type": "character",
+      "depthMaskOnly": true,
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-f.glb",
+      "file": "chef.apron.lale.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "wearables": {
+        "apron": "lale"
+      },
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "cook",
+          "source": "interact-right",
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "cols": 8
+    },
+    {
+      "key": "chef.apron.bogaz",
+      "type": "character",
+      "depthMaskOnly": true,
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-f.glb",
+      "file": "chef.apron.bogaz.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "wearables": {
+        "apron": "bogaz"
+      },
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "cook",
+          "source": "interact-right",
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "cols": 8
+    },
+    {
+      "key": "chef.shoes.susam",
+      "type": "character",
+      "depthMaskOnly": true,
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-f.glb",
+      "file": "chef.shoes.susam.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "wearables": {
+        "shoes": "susam"
+      },
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "cook",
+          "source": "interact-right",
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "cols": 8
+    },
+    {
+      "key": "chef.shoes.lale",
+      "type": "character",
+      "depthMaskOnly": true,
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-f.glb",
+      "file": "chef.shoes.lale.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "wearables": {
+        "shoes": "lale"
+      },
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "cook",
+          "source": "interact-right",
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "cols": 8
+    },
+    {
+      "key": "chef.shoes.bogaz",
+      "type": "character",
+      "depthMaskOnly": true,
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-f.glb",
+      "file": "chef.shoes.bogaz.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "wearables": {
+        "shoes": "bogaz"
+      },
+      "clips": [
+        {
+          "name": "idle",
+          "source": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "cook",
+          "source": "interact-right",
+          "row": 0,
+          "colStart": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "cols": 8
+    },
+    {
+      "key": "customer",
+      "type": "character",
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-female-b.glb",
+      "file": "customer.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "colormapPreset": "customer_1",
+      "clips": [
+        {
+          "name": "sit",
+          "source": "sit",
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 2,
+          "loop": true,
+          "yLift": 0.13
+        }
+      ],
+      "cols": 2
+    },
+    {
+      "key": "customer_2",
+      "type": "character",
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-a.glb",
+      "file": "customer_2.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "colormapPreset": "customer_2",
+      "clips": [
+        {
+          "name": "sit",
+          "source": "sit",
+          "row": 0,
+          "colStart": 0,
+          "frames": 2,
+          "fps": 2,
+          "loop": true,
+          "yLift": 0.13
+        }
+      ],
+      "cols": 2
+    },
+    {
+      "key": "offerer",
+      "type": "character",
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-d.glb",
+      "file": "offerer.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "colormapPreset": "offerer",
+      "clips": [
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 9,
+          "loop": true
+        },
+        {
+          "name": "wave",
+          "source": "emote-yes",
+          "row": 8,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "cols": 4
+    },
+    {
+      "key": "pet.serce",
+      "type": "pet",
+      "petId": "pet_serce",
+      "file": "pet_serce.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "follow",
+          "row": 8,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "cols": 4
+    },
+    {
+      "key": "pet.tekir",
+      "type": "pet",
+      "petId": "pet_tekir",
+      "file": "pet_tekir.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "follow",
+          "row": 8,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "cols": 4
+    },
+    {
+      "key": "pet.marti",
+      "type": "pet",
+      "petId": "pet_marti",
+      "file": "pet_marti.png",
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        108
+      ],
+      "density": 2,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "follow",
+          "row": 8,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "cols": 4
+    }
+  ]
+}

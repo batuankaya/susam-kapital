@@ -1,0 +1,88 @@
+{
+  "contract": "wave2",
+  "outDir": "app/assets/tur3",
+  "clean": false,
+  "palette": "A",
+  "parts": [
+    "wave1_tr.json",
+    "wave2_jp.json",
+    "wave2_us.json",
+    "wave2_de.json",
+    "wave2_es.json",
+    "wave2_br.json"
+  ],
+  "jobs": [
+    {
+      "key": "customer.walk",
+      "type": "character",
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-female-b.glb",
+      "file": "customer_walk.png",
+      "cell": [
+        80,
+        80
+      ],
+      "foot": [
+        40,
+        68
+      ],
+      "density": 1.25,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "colormapPreset": "customer_1",
+      "clips": [
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        }
+      ],
+      "cols": 4
+    },
+    {
+      "key": "customer_2.walk",
+      "type": "character",
+      "model": "kaynak_3d/kenney_mini_characters/Models/GLB format/character-male-a.glb",
+      "file": "customer_2_walk.png",
+      "cell": [
+        80,
+        80
+      ],
+      "foot": [
+        40,
+        68
+      ],
+      "density": 1.25,
+      "pitchDeg": 40,
+      "viewH": 1.06,
+      "dirs": [
+        "SE",
+        "NE",
+        "NW",
+        "SW"
+      ],
+      "colormapPreset": "customer_2",
+      "clips": [
+        {
+          "name": "walk",
+          "source": "walk",
+          "row": 0,
+          "colStart": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        }
+      ],
+      "cols": 4
+    }
+  ]
+}

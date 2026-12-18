@@ -1,0 +1,258 @@
+{
+  "outDir": "app/assets/tur3",
+  "clean": false,
+  "iconAliases": {
+    "food_onigiri": "dish.jp.0",
+    "food.2.onigiri": "dish.jp.0",
+    "food_takoyaki": "dish.jp.1",
+    "food.2.takoyaki": "dish.jp.1",
+    "food_gyoza": "dish.jp.2",
+    "food.2.gyoza": "dish.jp.2",
+    "food_kitsune_udon": "dish.jp.3",
+    "food.2.kitsune_udon": "dish.jp.3",
+    "food_okonomiyaki": "dish.jp.4",
+    "food.2.okonomiyaki": "dish.jp.4",
+    "food_tonkatsu": "dish.jp.5",
+    "food.2.tonkatsu": "dish.jp.5"
+  },
+  "jobs": [
+    {
+      "key": "room.jp.bg",
+      "type": "static",
+      "kind": "room_bg",
+      "modelId": "room_jp_bg",
+      "file": "room_jp_bg.png",
+      "cell": [
+        750,
+        920
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "density": 2
+    },
+    {
+      "key": "equip.jp.0",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_jp_1",
+      "file": "equip_jp_0.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08,
+      "pitchDeg": 40
+    },
+    {
+      "key": "equip.jp.1",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_jp_2",
+      "file": "equip_jp_1.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08,
+      "pitchDeg": 40
+    },
+    {
+      "key": "equip.jp.2",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_jp_3",
+      "file": "equip_jp_2.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08,
+      "pitchDeg": 40
+    },
+    {
+      "key": "equip.jp.3",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_jp_4",
+      "file": "equip_jp_3.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08,
+      "pitchDeg": 40
+    },
+    {
+      "key": "equip.jp.4",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_jp_5",
+      "file": "equip_jp_4.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08,
+      "pitchDeg": 40
+    },
+    {
+      "key": "equip.jp.5",
+      "type": "static",
+      "kind": "room_prop",
+      "modelId": "station_jp_6",
+      "file": "equip_jp_5.png",
+      "cell": [
+        112,
+        104
+      ],
+      "foot": [
+        56,
+        92
+      ],
+      "density": 2,
+      "yawDeg": 0,
+      "paddingFrac": 0.08,
+      "pitchDeg": 40
+    },
+    {
+      "key": "dish.jp.0",
+      "type": "static",
+      "kind": "food",
+      "modelId": "food_jp_1",
+      "file": "dish_jp_0.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "yawDeg": 35,
+      "paddingFrac": 0.09
+    },
+    {
+      "key": "dish.jp.1",
+      "type": "static",
+      "kind": "food",
+      "modelId": "food_jp_2",
+      "file": "dish_jp_1.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "yawDeg": 35,
+      "paddingFrac": 0.09
+    },
+    {
+      "key": "dish.jp.2",
+      "type": "static",
+      "kind": "food",
+      "modelId": "food_jp_3",
+      "file": "dish_jp_2.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "yawDeg": 35,
+      "paddingFrac": 0.09
+    },
+    {
+      "key": "dish.jp.3",
+      "type": "static",
+      "kind": "food",
+      "modelId": "food_jp_4",
+      "file": "dish_jp_3.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "yawDeg": 35,
+      "paddingFrac": 0.09
+    },
+    {
+      "key": "dish.jp.4",
+      "type": "static",
+      "kind": "food",
+      "modelId": "food_jp_5",
+      "file": "dish_jp_4.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "yawDeg": 35,
+      "paddingFrac": 0.09
+    },
+    {
+      "key": "dish.jp.5",
+      "type": "static",
+      "kind": "food",
+      "modelId": "food_jp_6",
+      "file": "dish_jp_5.png",
+      "cell": [
+        256,
+        256
+      ],
+      "foot": [
+        128,
+        128
+      ],
+      "density": 8,
+      "yawDeg": 35,
+      "paddingFrac": 0.09
+    }
+  ]
+}

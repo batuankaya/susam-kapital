@@ -1,0 +1,15 @@
+node_modules/
+.expo/
+.DS_Store
+.env*
+*.pem
+*.key
+*.jks
+*.p12
+*.bak
+coverage/
+app/scripts/balance-report.json
+app/rapor*.json
+*.log
+
+/atlas-yeni/

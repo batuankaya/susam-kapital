@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Susam Kapital",
+    "slug": "susam-kapital",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.susamkapital.proto"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#D2552B",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.susamkapital.proto"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "imageWidth": 260,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFF6EA"
+        }
+      ],
+      "expo-asset"
+    ]
+  }
+}
